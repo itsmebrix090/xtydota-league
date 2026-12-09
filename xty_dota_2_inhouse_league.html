@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XTY // Dota 2 Inhouse League — xtydota.com</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0e14',
+            surface: '#131823',
+            surfaceHover: '#19202e',
+            borderDark: '#1e2638',
+            radiant: '#10b981',
+            dire: '#ef4444',
+            amberGold: '#f59e0b',
+            discord: '#5865F2',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0e14;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0e14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2638;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2e3a54;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 12px rgba(16, 185, 129, 0.25); }
+      50% { box-shadow: 0 0 22px rgba(16, 185, 129, 0.55); }
+    }
+    .glow-radiant {
+      animation: pulse-glow 2.5s infinite ease-in-out;
+    }
+    .grid-bg {
+      background-image: radial-gradient(rgba(30, 38, 56, 0.65) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col grid-bg selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#0b0e14]/90 backdrop-blur-md border-b border-[#1e2638]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchTab('play')">
+          <div class="w-10 h-10 rounded-xl bg-[#0b0e14] border border-cyan-500/40 flex items-center justify-center shadow-lg shadow-cyan-500/20 overflow-hidden relative group">
+            <img src="XTY.jpg" alt="XTY Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <!-- Custom Neon XTY Winged Shield Crest SVG (Fallback & Crisp Vector) -->
+            <svg class="w-9 h-9 hidden" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00f0ff"/>
+                  <stop offset="100%" stop-color="#3b82f6"/>
+                </linearGradient>
+                <linearGradient id="neonPink" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f43f5e"/>
+                  <stop offset="50%" stop-color="#d946ef"/>
+                  <stop offset="100%" stop-color="#a855f7"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="18" fill="#070b14"/>
+              <!-- Winged Outer Shield -->
+              <path d="M12 24 L26 42 L20 50 L28 58 L24 66 L50 86 L76 66 L72 58 L80 50 L74 42 L88 24 L68 38 L50 30 L32 38 Z" fill="#0d1322" stroke="url(#neonCyan)" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Inner Magenta Trim -->
+              <path d="M24 34 L34 42 L50 35 L66 42 L76 34 L68 62 L50 77 L32 62 Z" stroke="url(#neonPink)" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Top Helmet Crest -->
+              <path d="M41 21 L50 16 L59 21 L57 31 L50 35 L43 31 Z" fill="#0d1322" stroke="url(#neonPink)" stroke-width="2"/>
+              <!-- XTY Neon Text -->
+              <text x="50" y="61" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="22" letter-spacing="1" fill="#070b14" stroke="url(#neonCyan)" stroke-width="1.8">XTY</text>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold tracking-wider text-white text-sm sm:text-base">XTY</span>
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 font-semibold">S1</span>
+              <span class="text-[10px] font-mono text-slate-400 hidden md:inline">xtydota.com</span>
+            </div>
+            <p class="text-[10px] font-mono text-slate-400 tracking-widest uppercase hidden sm:block">XTY Dota 2 Inhouse League</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 bg-[#131823] p-1 rounded-xl border border-[#1e2638]">
+          <button data-tab="play" onclick="switchTab('play')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-2">
+            <span>Play & Lobbies</span>
+            <span id="nav-queue-badge" class="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-400">7/10</span>
+          </button>
+          <button data-tab="leaderboard" onclick="switchTab('leaderboard')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            Leaderboard
+          </button>
+          <button data-tab="bracket" onclick="switchTab('bracket')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            Tournament Bracket
+          </button>
+          <button data-tab="stats" onclick="switchTab('stats')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            League Stats
+          </button>
+          <button data-tab="admin" onclick="switchTab('admin')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span>Admin / Matchmaker</span>
+          </button>
+        </nav>
+
+        <!-- Auth / User Profile Controls -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Logged Out State -->
+          <button id="discord-login-btn" onclick="toggleAuth(true)" class="px-3.5 py-2 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-semibold transition-all flex items-center gap-2 shadow-lg shadow-[#5865F2]/25 cursor-pointer">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+            </svg>
+            <span>Sign in with Discord</span>
+          </button>
+
+          <!-- Logged In Profile Pill -->
+          <div id="user-profile-pill" class="hidden items-center gap-2 bg-[#131823] border border-[#1e2638] rounded-xl p-1 pl-2.5">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="openPlayerCardModal()">
+              <span id="header-tier-badge" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">T1</span>
+              <span id="header-username" class="text-xs font-semibold text-white">KuroNeko</span>
+              <span id="header-points" class="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg border border-emerald-500/20">420 pts</span>
+            </div>
+            <button onclick="openPlayerCardModal()" title="Edit Player Card" class="p-1.5 rounded-lg hover:bg-[#1e2638] text-slate-400 hover:text-white transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+            </button>
+            <button onclick="toggleAuth(false)" title="Sign Out" class="p-1.5 rounded-lg hover:bg-red-500/10 text-slate-400 hover:text-red-400 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Bar -->
+      <div class="flex lg:hidden overflow-x-auto gap-1.5 pb-3 pt-1 no-scrollbar">
+        <button data-tab="play" onclick="switchTab('play')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold">Play & Lobbies</button>
+        <button data-tab="leaderboard" onclick="switchTab('leaderboard')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold">Leaderboard</button>
+        <button data-tab="bracket" onclick="switchTab('bracket')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold">Bracket</button>
+        <button data-tab="stats" onclick="switchTab('stats')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold">League Stats</button>
+        <button data-tab="admin" onclick="switchTab('admin')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold">Admin / Matchmaker</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    
+    <!-- ==================== VIEW 1: PLAY & LOBBIES ==================== -->
+    <section id="view-play" class="view-section space-y-6">
+      
+      <!-- Live Status & Queue Hero Bar -->
+      <div class="bg-[#131823] border border-[#1e2638] rounded-2xl p-5 shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-cyan-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-fuchsia-500/5 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none"></div>
+        
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
+          <!-- Hero Crest Emblem + Status Indicators -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <!-- Hero XTY Crest Emblem (just like moisdota.com) -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#070b14] border border-cyan-500/40 shadow-xl shadow-cyan-500/15 overflow-hidden shrink-0 flex items-center justify-center relative">
+              <img src="XTY.jpg" alt="XTY Dota 2 Inhouse League Crest" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <svg class="w-full h-full hidden" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="heroCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00f0ff"/>
+                    <stop offset="100%" stop-color="#3b82f6"/>
+                  </linearGradient>
+                  <linearGradient id="heroPink" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f43f5e"/>
+                    <stop offset="50%" stop-color="#d946ef"/>
+                    <stop offset="100%" stop-color="#a855f7"/>
+                  </linearGradient>
+                </defs>
+                <rect width="120" height="120" fill="#070b14"/>
+                <!-- Subtle Circuit Lines -->
+                <path d="M10 35 H25 M10 60 H22 M10 85 H28 M95 35 H110 M98 60 H110 M92 85 H110" stroke="#00f0ff" stroke-opacity="0.2" stroke-width="1"/>
+                <!-- Winged Neon Shield -->
+                <path d="M14 28 L32 50 L24 60 L34 70 L29 80 L60 104 L91 80 L86 70 L96 60 L88 50 L106 28 L82 45 L60 36 L38 45 Z" fill="#0c1220" stroke="url(#heroCyan)" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Inner Neon Magenta Frame -->
+                <path d="M29 40 L41 50 L60 42 L79 50 L91 40 L81 74 L60 92 L39 74 Z" stroke="url(#heroPink)" stroke-width="2" stroke-linejoin="round"/>
+                <!-- Helmet Emblem -->
+                <path d="M49 24 L60 18 L71 24 L69 37 L60 42 L51 37 Z" fill="#0c1220" stroke="url(#heroPink)" stroke-width="2"/>
+                <path d="M55 27 L60 30 L65 27" stroke="url(#heroCyan)" stroke-width="1.5"/>
+                <!-- XTY Typography -->
+                <text x="60" y="73" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="26" letter-spacing="1.5" fill="#070b14" stroke="url(#heroCyan)" stroke-width="2">XTY</text>
+              </svg>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span id="queue-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  QUEUE OPEN // SEA SERVER
+                </span>
+                <span class="text-xs font-mono text-slate-400 bg-[#0b0e14] px-2.5 py-1 rounded-lg border border-[#1e2638]">
+                  Active Lobbies: <strong id="stat-active-lobbies" class="text-white">1</strong>
+                </span>
+                <span class="text-xs font-mono text-slate-400 bg-[#0b0e14] px-2.5 py-1 rounded-lg border border-[#1e2638]">
+                  Playing Now: <strong id="stat-playing-now" class="text-amber-400">1</strong>
+                </span>
+                <span class="text-xs font-mono text-slate-400 bg-[#0b0e14] px-2.5 py-1 rounded-lg border border-[#1e2638]">
+                  Prize Pool: <strong class="text-emerald-400">12,450 pts</strong>
+                </span>
+              </div>
+              <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Season 1 Inhouse Matchmaking</h1>
+              <p class="text-xs sm:text-sm text-slate-400 max-w-xl">Balanced 5v5 Captains & Immortal Draft lobbies with automated MMR balancing, stake pools, and live match tracking.</p>
+            </div>
+          </div>
+
+          <!-- Interactive 10-Player Queue Box -->
+          <div class="bg-[#0b0e14] border border-[#1e2638] rounded-xl p-4 min-w-[290px] sm:min-w-[340px] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Inhouse Queue</span>
+              <span id="queue-count-text" class="font-mono text-sm font-bold text-emerald-400">7 / 10 Players</span>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 bg-[#131823] rounded-full overflow-hidden border border-[#1e2638]">
+              <div id="queue-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500 rounded-full" style="width: 70%;"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 pt-1">
+              <button id="join-queue-btn" onclick="toggleUserQueue()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20 cursor-pointer">
+                Join Lobby Queue
+              </button>
+              <button onclick="fillQueueTest()" title="Simulate bots joining to hit 10/10" class="py-2.5 px-3 rounded-xl bg-[#131823] hover:bg-[#1e2638] text-slate-300 border border-[#1e2638] text-xs font-mono transition-colors cursor-pointer">
+                +Fill
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Queued Players Strip -->
+        <div class="mt-4 pt-4 border-t border-[#1e2638] flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-mono uppercase text-slate-500 mr-1">In Queue:</span>
+          <div id="queued-players-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Playing Now (Live Matches) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+            <h2 class="text-base sm:text-lg font-bold text-white">Playing Now</h2>
+            <span class="text-xs font-mono text-slate-400">(Live Matches)</span>
+          </div>
+          <span class="text-xs font-mono text-slate-400">Auto-updating game clock</span>
+        </div>
+        <div id="live-matches-container" class="grid grid-cols-1 gap-4"></div>
+      </div>
+
+      <!-- Active Lobbies (Pre-Game Ready Rooms) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <h2 class="text-base sm:text-lg font-bold text-white">Active Lobbies</h2>
+            <span class="text-xs font-mono text-slate-400">(Ready for Launch)</span>
+          </div>
+        </div>
+        <div id="active-lobbies-container" class="grid grid-cols-1 gap-4"></div>
+      </div>
+
+      <!-- Recent Match Results -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-white">Recent Match Results</h2>
+          <span class="text-xs text-slate-400">Click any match to expand full scoreboard</span>
+        </div>
+        <div id="recent-matches-container" class="space-y-3"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW 2: LEADERBOARD & RANKS ==================== -->
+    <section id="view-leaderboard" class="view-section hidden space-y-6">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-white">Season 1 Leaderboard</h1>
+          <p class="text-xs sm:text-sm text-slate-400">Top inhouse competitors ranked by League Rating (MMR), Win Rate, and Points Balance.</p>
+        </div>
+
+        <!-- Sort Controls -->
+        <div class="flex flex-wrap items-center gap-2 bg-[#131823] p-1.5 rounded-xl border border-[#1e2638]">
+          <span class="text-[11px] font-mono text-slate-400 px-2">Sort by:</span>
+          <button onclick="setLeaderboardSort('rating')" id="sort-btn-rating" class="lb-sort-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Rating (MMR)</button>
+          <button onclick="setLeaderboardSort('points')" id="sort-btn-points" class="lb-sort-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Points Balance</button>
+          <button onclick="setLeaderboardSort('winrate')" id="sort-btn-winrate" class="lb-sort-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Win %</button>
+          <button onclick="setLeaderboardSort('wins')" id="sort-btn-wins" class="lb-sort-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Wins</button>
+        </div>
+      </div>
+
+      <!-- Collapsible "How Ranks Work" Card -->
+      <div class="bg-[#131823] border border-[#1e2638] rounded-2xl overflow-hidden">
+        <button onclick="toggleRanksExplainer()" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-[#19202e] transition-colors cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center text-xs font-bold">?</span>
+            <span class="text-sm font-semibold text-white">How XTY Ranks & Tiers Work</span>
+          </div>
+          <svg id="ranks-chevron" class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="ranks-explainer-body" class="hidden px-5 pb-5 pt-2 border-t border-[#1e2638] text-xs text-slate-300 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-[#0b0e14] p-3.5 rounded-xl border border-[#1e2638]">
+              <h4 class="font-bold text-emerald-400 mb-1">1. Calibration & Star Progression</h4>
+              <p class="text-slate-400 leading-relaxed">New players complete <strong class="text-white">5 calibration matches</strong> seeded from their verified Peak Dota 2 MMR. Each medal tier spans <strong class="text-white">5 stars (40 rating per star)</strong>, with ±25 base rating change per inhouse match.</p>
+            </div>
+            <div class="bg-[#0b0e14] p-3.5 rounded-xl border border-[#1e2638]">
+              <h4 class="font-bold text-amber-400 mb-1">2. Balance Tiers (T1 – T5)</h4>
+              <p class="text-slate-400 leading-relaxed">Our matchmaker assigns <span class="font-mono text-amber-400 font-bold">T1</span> (6500+ Immortal) through <span class="font-mono text-slate-300 font-bold">T5</span> (Herald–Crusader) to guarantee fair lane matchups and balanced team average MMR.</p>
+            </div>
+            <div class="bg-[#0b0e14] p-3.5 rounded-xl border border-[#1e2638]">
+              <h4 class="font-bold text-red-400 mb-1">3. Immortal Thresholds</h4>
+              <p class="text-slate-400 leading-relaxed">Reach <strong class="text-white">5620+</strong> for Immortal, <strong class="text-red-400">6800+</strong> for Red Immortal (Top 500), and <strong class="text-purple-400">7800+</strong> for Black Immortal (League Elite).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard Table -->
+      <div class="bg-[#131823] border border-[#1e2638] rounded-2xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#1e2638] bg-[#0b0e14]/60 text-[11px] font-mono uppercase text-slate-400">
+                <th class="py-3.5 px-4">Rank</th>
+                <th class="py-3.5 px-4">Player</th>
+                <th class="py-3.5 px-4">Medal & Rating</th>
+                <th class="py-3.5 px-4">Tier</th>
+                <th class="py-3.5 px-4">W - L</th>
+                <th class="py-3.5 px-4">Win Rate</th>
+                <th class="py-3.5 px-4 text-right">Points Balance</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody" class="divide-y divide-[#1e2638] text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW 3: TOURNAMENT BRACKET ==================== -->
+    <section id="view-bracket" class="view-section hidden space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold uppercase">Playoffs</span>
+            <h1 class="text-xl sm:text-2xl font-bold text-white">XTY Open Cup #1</h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Double-elimination playoffs • 5,000 pts Prize Pool • Click any series card to inspect match scoreboards.</p>
+        </div>
+        <div class="flex items-center gap-3 bg-[#131823] px-4 py-2.5 rounded-xl border border-[#1e2638]">
+          <div class="text-right">
+            <div class="text-[10px] font-mono uppercase text-slate-400">1st Place Prize</div>
+            <div class="text-sm font-mono font-bold text-amber-400">3,000 pts + Crown</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bracket Grid -->
+      <div class="overflow-x-auto pb-4">
+        <div class="min-w-[860px] grid grid-cols-3 gap-6 items-center">
+          
+          <!-- Round 1: Quarterfinals -->
+          <div class="space-y-4">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 text-center pb-1 border-b border-[#1e2638]">Quarterfinals (Bo1)</h3>
+            <div id="bracket-qf-container" class="space-y-4"></div>
+          </div>
+
+          <!-- Round 2: Semifinals -->
+          <div class="space-y-8">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 text-center pb-1 border-b border-[#1e2638]">Semifinals (Bo3)</h3>
+            <div id="bracket-sf-container" class="space-y-12"></div>
+          </div>
+
+          <!-- Round 3: Grand Finals -->
+          <div class="space-y-4">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-amber-400 text-center pb-1 border-b border-amber-500/30">Grand Finals (Bo5)</h3>
+            <div id="bracket-gf-container"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Selected Series Detail Panel -->
+      <div id="bracket-series-detail" class="bg-[#131823] border border-[#1e2638] rounded-2xl p-5"></div>
+
+    </section>
+
+    <!-- ==================== VIEW 4: LEAGUE STATS ==================== -->
+    <section id="view-stats" class="view-section hidden space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-white">League Analytics & Hero Meta</h1>
+          <p class="text-xs sm:text-sm text-slate-400">Comprehensive Season 1 performance metrics across all verified inhouse games.</p>
+        </div>
+
+        <!-- Timeframe Filter Pills -->
+        <div class="flex items-center gap-1.5 bg-[#131823] p-1.5 rounded-xl border border-[#1e2638] self-start">
+          <button onclick="setStatsTimeframe('all')" id="tf-btn-all" class="tf-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">All Time</button>
+          <button onclick="setStatsTimeframe('30d')" id="tf-btn-30d" class="tf-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Last 30 Days</button>
+          <button onclick="setStatsTimeframe('7d')" id="tf-btn-7d" class="tf-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Last 7 Days</button>
+        </div>
+      </div>
+
+      <!-- Overview Metric Cards -->
+      <div id="stats-overview-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Two-Column Tables: Hero Meta & Top Performers -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Hero Meta Table (7 cols) -->
+        <div class="lg:col-span-7 bg-[#131823] border border-[#1e2638] rounded-2xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#1e2638] flex items-center justify-between">
+            <h3 class="font-bold text-white text-sm">Hero Meta Statistics</h3>
+            <span class="text-[11px] font-mono text-slate-400">Click column headers to sort</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#1e2638] bg-[#0b0e14]/60 font-mono uppercase text-slate-400">
+                  <th class="py-3 px-4">Hero</th>
+                  <th onclick="sortHeroStats('picks')" class="py-3 px-3 cursor-pointer hover:text-white">Picks ↕</th>
+                  <th onclick="sortHeroStats('winrate')" class="py-3 px-3 cursor-pointer hover:text-white">Win % ↕</th>
+                  <th onclick="sortHeroStats('kda')" class="py-3 px-3 cursor-pointer hover:text-white">Avg KDA ↕</th>
+                  <th onclick="sortHeroStats('gpm')" class="py-3 px-4 text-right cursor-pointer hover:text-white">Avg GPM ↕</th>
+                </tr>
+              </thead>
+              <tbody id="hero-meta-tbody" class="divide-y divide-[#1e2638]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Player Performance Leaders (5 cols) -->
+        <div class="lg:col-span-5 bg-[#131823] border border-[#1e2638] rounded-2xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#1e2638] flex items-center justify-between">
+            <h3 class="font-bold text-white text-sm">Player Efficiency Leaders</h3>
+            <span class="text-[11px] font-mono text-emerald-400">Min. 5 Games</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#1e2638] bg-[#0b0e14]/60 font-mono uppercase text-slate-400">
+                  <th class="py-3 px-4">Player</th>
+                  <th class="py-3 px-3">Avg KDA</th>
+                  <th class="py-3 px-3">GPM</th>
+                  <th class="py-3 px-4 text-right">MVPs</th>
+                </tr>
+              </thead>
+              <tbody id="player-stats-tbody" class="divide-y divide-[#1e2638]"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW 5: ADMIN / MATCHMAKER ==================== -->
+    <section id="view-admin" class="view-section hidden space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold uppercase">Admin Console</span>
+            <h1 class="text-xl sm:text-2xl font-bold text-white">Team Balancer & Points Ledger</h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Select 10 players from the pool, auto-balance teams by MMR or Immortal Draft, and launch into Playing Now.</p>
+        </div>
+
+        <!-- Queue Open/Close Toggle -->
+        <button onclick="toggleQueueOpenStatus()" id="admin-queue-toggle-btn" class="px-4 py-2 rounded-xl bg-[#131823] border border-[#1e2638] hover:border-emerald-500/40 text-xs font-mono font-semibold text-emerald-400 transition-all cursor-pointer self-start">
+          Queue Status: OPEN (Click to Close)
+        </button>
+      </div>
+
+      <!-- Team Balancer Tool -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: 10-Player Pool Selector (5 cols) -->
+        <div class="lg:col-span-5 bg-[#131823] border border-[#1e2638] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-white text-sm">1. Player Pool (<span id="selected-pool-count" class="text-emerald-400 font-mono">10</span>/10 Selected)</h3>
+            <button onclick="selectTop10Pool()" class="text-xs font-mono text-emerald-400 hover:underline cursor-pointer">Select Top 10</button>
+          </div>
+          <div id="admin-player-pool" class="space-y-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Right: Balanced Teams & Launch Controls (7 cols) -->
+        <div class="lg:col-span-7 bg-[#131823] border border-[#1e2638] rounded-2xl p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-white text-sm">2. Draft & Balance Configuration</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="balanceTeams('mmr')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold transition-all cursor-pointer">
+                ⚖️ Auto-Balance by MMR
+              </button>
+              <button onclick="balanceTeams('draft')" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 text-xs font-semibold transition-all cursor-pointer">
+                👑 Immortal Draft (Snake)
+              </button>
+              <button onclick="balanceTeams('shuffle')" class="px-3 py-1.5 rounded-lg bg-[#0b0e14] hover:bg-[#1e2638] text-slate-300 border border-[#1e2638] text-xs font-semibold transition-all cursor-pointer">
+                🎲 Shuffle
+              </button>
+            </div>
+          </div>
+
+          <!-- Radiant vs Dire Preview -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Radiant Team Box -->
+            <div class="bg-[#0b0e14] border border-emerald-500/30 rounded-xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-[#1e2638] pb-2">
+                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Radiant Team</span>
+                <span id="admin-rad-avg" class="text-xs font-mono text-slate-300">Avg: 6420</span>
+              </div>
+              <div id="admin-radiant-list" class="space-y-1.5"></div>
+            </div>
+
+            <!-- Dire Team Box -->
+            <div class="bg-[#0b0e14] border border-red-500/30 rounded-xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-[#1e2638] pb-2">
+                <span class="text-xs font-bold text-red-400 uppercase tracking-wider">Dire Team</span>
+                <span id="admin-dire-avg" class="text-xs font-mono text-slate-300">Avg: 6410</span>
+              </div>
+              <div id="admin-dire-list" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Lobby Settings & Launch -->
+          <div class="pt-2 border-t border-[#1e2638] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div>
+                <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Points Stake</label>
+                <select id="admin-stake-select" class="bg-[#0b0e14] border border-[#1e2638] rounded-lg px-3 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-emerald-500">
+                  <option value="25">25 pts (+22 win)</option>
+                  <option value="50" selected>50 pts (+45 win)</option>
+                  <option value="100">100 pts (+90 win)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Server Region</label>
+                <select id="admin-server-select" class="bg-[#0b0e14] border border-[#1e2638] rounded-lg px-3 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-emerald-500">
+                  <option value="SE Asia">SE Asia (Singapore)</option>
+                  <option value="Europe West">Europe West</option>
+                  <option value="US East">US East</option>
+                </select>
+              </div>
+            </div>
+
+            <button onclick="launchBalancedMatch()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition-all cursor-pointer">
+              🚀 Launch Match to Playing Now
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Points Ledger & Community Fund -->
+      <div class="bg-[#131823] border border-[#1e2638] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-white text-sm">Points Ledger & Community Prize Fund</h3>
+            <p class="text-xs text-slate-400">Transparent audit log of match stakes, winner payouts, and 10% league rake.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono bg-[#0b0e14] px-3 py-1.5 rounded-lg border border-[#1e2638] text-amber-400">
+              League Treasury Rake: <strong id="treasury-rake-total">1,420 pts</strong>
+            </span>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#1e2638] bg-[#0b0e14]/60 font-mono uppercase text-slate-400">
+                <th class="py-2.5 px-4">Timestamp</th>
+                <th class="py-2.5 px-4">Event / Match</th>
+                <th class="py-2.5 px-4">Beneficiary</th>
+                <th class="py-2.5 px-4 text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="points-ledger-tbody" class="divide-y divide-[#1e2638]"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Player Card Setup Modal -->
+  <div id="player-card-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-[#131823] border border-[#1e2638] rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#1e2638] pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-sm">ID</div>
+          <div>
+            <h3 class="font-bold text-white text-base">Player Card & MMR Setup</h3>
+            <p class="text-[11px] text-slate-400">Configure your Dota 2 profile for automated balancing</p>
+          </div>
+        </div>
+        <button onclick="closePlayerCardModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block font-mono uppercase text-slate-400 mb-1.5">In-Game Alias</label>
+          <input id="modal-alias-input" type="text" class="w-full bg-[#0b0e14] border border-[#1e2638] rounded-xl px-3.5 py-2.5 text-white font-semibold focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono uppercase text-slate-400 mb-1.5">Dota 2 Friend ID</label>
+            <input id="modal-dotaid-input" type="text" class="w-full bg-[#0b0e14] border border-[#1e2638] rounded-xl px-3.5 py-2.5 text-white font-mono focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block font-mono uppercase text-slate-400 mb-1.5">Peak MMR</label>
+            <input id="modal-mmr-input" type="number" oninput="updateModalTierPreview()" class="w-full bg-[#0b0e14] border border-[#1e2638] rounded-xl px-3.5 py-2.5 text-white font-mono focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Auto-Calculated Tier Preview -->
+        <div class="bg-[#0b0e14] border border-[#1e2638] rounded-xl p-3 flex items-center justify-between">
+          <span class="text-slate-400">Calculated Matchmaking Tier:</span>
+          <span id="modal-tier-preview" class="font-mono font-bold px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">T1 • Immortal</span>
+        </div>
+
+        <!-- Preferred Roles (Pos 1-5) -->
+        <div>
+          <label class="block font-mono uppercase text-slate-400 mb-2">Preferred Roles (Select up to 3)</label>
+          <div id="modal-roles-grid" class="grid grid-cols-5 gap-2">
+            <button type="button" data-role="Pos 1" onclick="toggleModalRole('Pos 1')" class="role-select-btn py-2 rounded-xl border text-center font-mono font-semibold transition-all cursor-pointer">Pos 1</button>
+            <button type="button" data-role="Pos 2" onclick="toggleModalRole('Pos 2')" class="role-select-btn py-2 rounded-xl border text-center font-mono font-semibold transition-all cursor-pointer">Pos 2</button>
+            <button type="button" data-role="Pos 3" onclick="toggleModalRole('Pos 3')" class="role-select-btn py-2 rounded-xl border text-center font-mono font-semibold transition-all cursor-pointer">Pos 3</button>
+            <button type="button" data-role="Pos 4" onclick="toggleModalRole('Pos 4')" class="role-select-btn py-2 rounded-xl border text-center font-mono font-semibold transition-all cursor-pointer">Pos 4</button>
+            <button type="button" data-role="Pos 5" onclick="toggleModalRole('Pos 5')" class="role-select-btn py-2 rounded-xl border text-center font-mono font-semibold transition-all cursor-pointer">Pos 5</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#1e2638]">
+        <button onclick="closePlayerCardModal()" class="px-4 py-2 rounded-xl bg-[#0b0e14] hover:bg-[#1e2638] text-slate-300 text-xs font-semibold cursor-pointer">Cancel</button>
+        <button onclick="savePlayerCard()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20 cursor-pointer">Save Player Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#1e2638] bg-[#0b0e14] py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-md bg-[#070b14] border border-cyan-500/40 overflow-hidden flex items-center justify-center shrink-0">
+          <img src="XTY.jpg" alt="XTY" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="hidden font-extrabold text-[9px] text-cyan-400">XTY</span>
+        </div>
+        <span class="font-bold text-slate-300">XTY // DOTA 2 INHOUSE LEAGUE</span>
+        <span>•</span>
+        <span class="font-mono text-cyan-400">xtydota.com</span>
+        <span>•</span>
+        <span>Season 1 Automated Matchmaking</span>
+      </div>
+      <div class="font-mono text-[11px]">
+        Not affiliated with Valve Corp. Dota 2 is a registered trademark of Valve Corporation.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== DATA & STATE ====================
+    const TIER_STYLES = {
+      T1: { badge: 'bg-amber-500/20 text-amber-400 border-amber-500/40', label: 'T1' },
+      T2: { badge: 'bg-purple-500/20 text-purple-400 border-purple-500/40', label: 'T2' },
+      T3: { badge: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40', label: 'T3' },
+      T4: { badge: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40', label: 'T4' },
+      T5: { badge: 'bg-slate-500/20 text-slate-300 border-slate-500/40', label: 'T5' },
+    };
+
+    function calculateTierFromMMR(mmr) {
+      if (mmr >= 6200) return 'T1';
+      if (mmr >= 5200) return 'T2';
+      if (mmr >= 4200) return 'T3';
+      if (mmr >= 3000) return 'T4';
+      return 'T5';
+    }
+
+    function getMedalInfo(mmr) {
+      if (mmr >= 7800) return { name: 'Black Immortal', color: 'text-purple-400', icon: '♚' };
+      if (mmr >= 6800) return { name: 'Red Immortal', color: 'text-red-400', icon: '♛' };
+      if (mmr >= 5620) return { name: 'Immortal', color: 'text-amber-400', icon: '♕' };
+      if (mmr >= 4620) return { name: 'Divine IV', color: 'text-indigo-400', icon: '✦' };
+      if (mmr >= 3850) return { name: 'Ancient III', color: 'text-cyan-400', icon: '❖' };
+      if (mmr >= 3080) return { name: 'Legend II', color: 'text-emerald-400', icon: '◈' };
+      return { name: 'Archon V', color: 'text-slate-300', icon: '◇' };
+    }
+
+    // Current Logged-In User
+    let currentUser = {
+      id: 'p1',
+      name: 'KuroNeko',
+      dotaId: '148920312',
+      mmr: 7120,
+      tier: 'T1',
+      roles: ['Pos 1', 'Pos 2'],
+      points: 420,
+      wins: 18,
+      losses: 9,
+      isLoggedIn: false
+    };
+
+    // Master Players Roster
+    let players = [
+      { id: 'p2', name: 'Aetheris', dotaId: '102938471', mmr: 7940, tier: 'T1', roles: ['Pos 2', 'Pos 1'], wins: 24, losses: 8, points: 685, avgKda: '6.4', avgGpm: 695, mvps: 7 },
+      { id: 'p3', name: 'Valkyrie_SEA', dotaId: '192837465', mmr: 7350, tier: 'T1', roles: ['Pos 3', 'Pos 4'], wins: 21, losses: 11, points: 510, avgKda: '5.1', avgGpm: 540, mvps: 5 },
+      { id: 'p1', name: 'KuroNeko', dotaId: '148920312', mmr: 7120, tier: 'T1', roles: ['Pos 1', 'Pos 2'], wins: 18, losses: 9, points: 420, avgKda: '5.9', avgGpm: 678, mvps: 4 },
+      { id: 'p4', name: 'Miracle_Lite', dotaId: '384756192', mmr: 6890, tier: 'T1', roles: ['Pos 1'], wins: 19, losses: 12, points: 365, avgKda: '5.5', avgGpm: 662, mvps: 4 },
+      { id: 'p5', name: 'NyxAssassin', dotaId: '847362519', mmr: 6410, tier: 'T1', roles: ['Pos 4', 'Pos 5'], wins: 17, losses: 10, points: 340, avgKda: '4.8', avgGpm: 390, mvps: 3 },
+      { id: 'p6', name: 'Solitude', dotaId: '564738291', mmr: 5980, tier: 'T2', roles: ['Pos 2', 'Pos 3'], wins: 15, losses: 11, points: 245, avgKda: '4.6', avgGpm: 585, mvps: 2 },
+      { id: 'p7', name: 'RoshanTimer', dotaId: '918273645', mmr: 5740, tier: 'T2', roles: ['Pos 5', 'Pos 4'], wins: 16, losses: 13, points: 190, avgKda: '4.2', avgGpm: 345, mvps: 2 },
+      { id: 'p8', name: 'ZeroTwo_Doto', dotaId: '657483920', mmr: 5420, tier: 'T2', roles: ['Pos 3'], wins: 14, losses: 14, points: 110, avgKda: '3.9', avgGpm: 515, mvps: 1 },
+      { id: 'p9', name: 'KaelInvoker', dotaId: '748392012', mmr: 5180, tier: 'T3', roles: ['Pos 2'], wins: 12, losses: 14, points: 45, avgKda: '4.1', avgGpm: 560, mvps: 1 },
+      { id: 'p10', name: 'WardBitch99', dotaId: '234567891', mmr: 4890, tier: 'T3', roles: ['Pos 5'], wins: 11, losses: 15, points: -35, avgKda: '3.4', avgGpm: 310, mvps: 0 },
+      { id: 'p11', name: 'BkbOnCooldown', dotaId: '345678912', mmr: 4510, tier: 'T3', roles: ['Pos 1', 'Pos 3'], wins: 9, losses: 14, points: -80, avgKda: '3.2', avgGpm: 530, mvps: 0 },
+      { id: 'p12', name: 'TechiesEnjoyer', dotaId: '456789123', mmr: 3650, tier: 'T4', roles: ['Pos 4'], wins: 7, losses: 15, points: -145, avgKda: '2.9', avgGpm: 360, mvps: 0 },
+    ];
+
+    // Queue State
+    let queueOpen = true;
+    let queuedPlayerIds = ['p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8']; // 7/10 initially
+
+    // Active Lobbies (Pre-game ready rooms)
+    let activeLobbies = [
+      {
+        id: 'LOBBY-804',
+        name: 'XTY Prime #804',
+        server: 'SE Asia',
+        password: 'XTY804',
+        showPassword: false,
+        stake: 50,
+        winReward: 45,
+        radiantCaptain: 'p2',
+        direCaptain: 'p3',
+        radiant: ['p2', 'p5', 'p6', 'p9', 'p10'],
+        dire: ['p3', 'p4', 'p7', 'p8', 'p11']
+      }
+    ];
+
+    // Playing Now (Live Ongoing Matches)
+    let liveMatches = [
+      {
+        id: 'MATCH-803',
+        name: 'XTY Prime #803',
+        server: 'SE Asia',
+        stake: 50,
+        winReward: 45,
+        elapsedSeconds: 1428,
+        radiantKills: 24,
+        direKills: 19,
+        netWorthLead: 4200,
+        radiant: [
+          { name: 'Aetheris', tier: 'T1', hero: 'Storm Spirit', kda: '9/2/11' },
+          { name: 'KuroNeko', tier: 'T1', hero: 'Juggernaut', kda: '7/3/8' },
+          { name: 'Solitude', tier: 'T2', hero: 'Mars', kda: '4/5/14' },
+          { name: 'NyxAssassin', tier: 'T1', hero: 'Nyx Assassin', kda: '3/4/16' },
+          { name: 'RoshanTimer', tier: 'T2', hero: 'Oracle', kda: '1/5/18' }
+        ],
+        dire: [
+          { name: 'Valkyrie_SEA', tier: 'T1', hero: 'Primal Beast', kda: '6/4/9' },
+          { name: 'Miracle_Lite', tier: 'T1', hero: 'Faceless Void', kda: '5/4/7' },
+          { name: 'KaelInvoker', tier: 'T3', hero: 'Invoker', kda: '5/5/10' },
+          { name: 'ZeroTwo_Doto', tier: 'T2', hero: 'Rubick', kda: '2/6/12' },
+          { name: 'WardBitch99', tier: 'T3', hero: 'Disruptor', kda: '1/5/13' }
+        ]
+      }
+    ];
+
+    // Recent Match Results
+    let recentMatches = [
+      {
+        id: 'MATCH-802',
+        winner: 'Radiant',
+        duration: '41:12',
+        timeAgo: '38m ago',
+        stake: 50,
+        radiantScore: 38,
+        direScore: 27,
+        expanded: false,
+        radiant: [
+          { name: 'Aetheris', tier: 'T1', hero: 'Ember Spirit', kda: '14/3/16', gpm: 712, xpm: 785, mvp: true },
+          { name: 'Miracle_Lite', tier: 'T1', hero: 'Terrorblade', kda: '11/4/12', gpm: 695, xpm: 740, mvp: false },
+          { name: 'ZeroTwo_Doto', tier: 'T2', hero: 'Centaur Warrunner', kda: '5/6/21', gpm: 510, xpm: 590, mvp: false },
+          { name: 'NyxAssassin', tier: 'T1', hero: 'Hoodwink', kda: '6/7/22', gpm: 415, xpm: 510, mvp: false },
+          { name: 'WardBitch99', tier: 'T3', hero: 'Bane', kda: '2/7/25', gpm: 330, xpm: 440, mvp: false }
+        ],
+        dire: [
+          { name: 'Valkyrie_SEA', tier: 'T1', hero: 'Pangolier', kda: '9/7/11', gpm: 545, xpm: 620, mvp: false },
+          { name: 'KuroNeko', tier: 'T1', hero: 'Morphling', kda: '8/6/9', gpm: 640, xpm: 690, mvp: false },
+          { name: 'Solitude', tier: 'T2', hero: 'Dragon Knight', kda: '5/8/12', gpm: 495, xpm: 550, mvp: false },
+          { name: 'TechiesEnjoyer', tier: 'T4', hero: 'Techies', kda: '3/9/14', gpm: 365, xpm: 430, mvp: false },
+          { name: 'RoshanTimer', tier: 'T2', hero: 'Lich', kda: '2/8/15', gpm: 315, xpm: 405, mvp: false }
+        ]
+      },
+      {
+        id: 'MATCH-801',
+        winner: 'Dire',
+        duration: '36:45',
+        timeAgo: '2h ago',
+        stake: 100,
+        radiantScore: 22,
+        direScore: 34,
+        expanded: false,
+        radiant: [
+          { name: 'KaelInvoker', tier: 'T3', hero: 'Zeus', kda: '7/6/10', gpm: 540, xpm: 610, mvp: false },
+          { name: 'BkbOnCooldown', tier: 'T3', hero: 'Sven', kda: '6/7/8', gpm: 610, xpm: 645, mvp: false },
+          { name: 'Solitude', tier: 'T2', hero: 'Axe', kda: '4/8/11', gpm: 470, xpm: 520, mvp: false },
+          { name: 'TechiesEnjoyer', tier: 'T4', hero: 'Tusk', kda: '3/7/13', gpm: 340, xpm: 410, mvp: false },
+          { name: 'WardBitch99', tier: 'T3', hero: 'Crystal Maiden', kda: '2/6/14', gpm: 295, xpm: 380, mvp: false }
+        ],
+        dire: [
+          { name: 'Valkyrie_SEA', tier: 'T1', hero: 'Beastmaster', kda: '11/3/17', gpm: 625, xpm: 710, mvp: true },
+          { name: 'KuroNeko', tier: 'T1', hero: 'Drow Ranger', kda: '10/4/12', gpm: 685, xpm: 730, mvp: false },
+          { name: 'Miracle_Lite', tier: 'T1', hero: 'Queen of Pain', kda: '8/5/14', gpm: 610, xpm: 680, mvp: false },
+          { name: 'NyxAssassin', tier: 'T1', hero: 'Earth Spirit', kda: '3/5/21', gpm: 390, xpm: 495, mvp: false },
+          { name: 'RoshanTimer', tier: 'T2', hero: 'Treant Protector', kda: '2/5/22', gpm: 325, xpm: 435, mvp: false }
+        ]
+      }
+    ];
+
+    // Leaderboard & Stats State
+    let lbSortBy = 'rating';
+    let statsTimeframe = 'all';
+    let heroSortKey = 'picks';
+    let heroSortAsc = false;
+
+    const heroStats = [
+      { hero: 'Ember Spirit', role: 'Mid / Pos 2', picks: 42, wins: 26, kda: '5.8', gpm: 645 },
+      { hero: 'Nyx Assassin', role: 'Support / Pos 4', picks: 39, wins: 22, kda: '4.6', gpm: 385 },
+      { hero: 'Mars', role: 'Offlane / Pos 3', picks: 36, wins: 19, kda: '4.3', gpm: 515 },
+      { hero: 'Juggernaut', role: 'Carry / Pos 1', picks: 34, wins: 18, kda: '5.2', gpm: 670 },
+      { hero: 'Oracle', role: 'Hard Support / Pos 5', picks: 31, wins: 18, kda: '4.9', gpm: 320 },
+      { hero: 'Storm Spirit', role: 'Mid / Pos 2', picks: 29, wins: 16, kda: '5.5', gpm: 655 },
+      { hero: 'Faceless Void', role: 'Carry / Pos 1', picks: 27, wins: 13, kda: '4.8', gpm: 660 },
+      { hero: 'Rubick', role: 'Support / Pos 4', picks: 25, wins: 12, kda: '4.1', gpm: 365 }
+    ];
+
+    // Tournament Bracket Data
+    const bracketData = {
+      selectedSeriesId: 'GF-1',
+      qf: [
+        {
+          id: 'QF-1',
+          round: 'Quarterfinal #1',
+          winner: 1,
+          mvp: 'Aetheris (14/1/12 Ember Spirit)',
+          team1: { name: 'Team Aetheris', avgMmr: 6480, score: 1, roster: ['Aetheris', 'NyxAssassin', 'Solitude', 'KaelInvoker', 'WardBitch99'] },
+          team2: { name: 'Team Techies', avgMmr: 6390, score: 0, roster: ['ZeroTwo_Doto', 'BkbOnCooldown', 'TechiesEnjoyer', 'RoshanTimer', 'Miracle_Lite'] }
+        },
+        {
+          id: 'QF-2',
+          round: 'Quarterfinal #2',
+          winner: 2,
+          mvp: 'Valkyrie_SEA (9/2/18 Primal Beast)',
+          team1: { name: 'Team KuroNeko', avgMmr: 6420, score: 0, roster: ['KuroNeko', 'Solitude', 'KaelInvoker', 'TechiesEnjoyer', 'RoshanTimer'] },
+          team2: { name: 'Team Valkyrie', avgMmr: 6450, score: 1, roster: ['Valkyrie_SEA', 'Miracle_Lite', 'NyxAssassin', 'ZeroTwo_Doto', 'WardBitch99'] }
+        }
+      ],
+      sf: [
+        {
+          id: 'SF-1',
+          round: 'Semifinal #1',
+          winner: 1,
+          mvp: 'Aetheris (11/2/15 Storm Spirit)',
+          team1: { name: 'Team Aetheris', avgMmr: 6480, score: 2, roster: ['Aetheris', 'NyxAssassin', 'Solitude', 'KaelInvoker', 'WardBitch99'] },
+          team2: { name: 'Team Miracle', avgMmr: 6410, score: 1, roster: ['Miracle_Lite', 'ZeroTwo_Doto', 'BkbOnCooldown', 'RoshanTimer', 'TechiesEnjoyer'] }
+        },
+        {
+          id: 'SF-2',
+          round: 'Semifinal #2',
+          winner: 1,
+          mvp: 'Valkyrie_SEA (8/1/19 Beastmaster)',
+          team1: { name: 'Team Valkyrie', avgMmr: 6450, score: 2, roster: ['Valkyrie_SEA', 'Miracle_Lite', 'NyxAssassin', 'ZeroTwo_Doto', 'WardBitch99'] },
+          team2: { name: 'Team KuroNeko', avgMmr: 6420, score: 0, roster: ['KuroNeko', 'Solitude', 'KaelInvoker', 'TechiesEnjoyer', 'RoshanTimer'] }
+        }
+      ],
+      gf: [
+        {
+          id: 'GF-1',
+          round: 'Grand Finals (Bo5)',
+          winner: 1,
+          mvp: 'Aetheris (Series MVP • 7.4 Avg KDA)',
+          team1: { name: 'Team Aetheris', avgMmr: 6480, score: 3, roster: ['Aetheris', 'NyxAssassin', 'Solitude', 'KaelInvoker', 'WardBitch99'] },
+          team2: { name: 'Team Valkyrie', avgMmr: 6450, score: 2, roster: ['Valkyrie_SEA', 'Miracle_Lite', 'NyxAssassin', 'ZeroTwo_Doto', 'WardBitch99'] }
+        }
+      ]
+    };
+
+    // Admin Matchmaker & Points Ledger State
+    let adminSelectedIds = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10'];
+    let adminRadiantIds = ['p2', 'p4', 'p5', 'p8', 'p9'];
+    let adminDireIds = ['p3', 'p1', 'p6', 'p7', 'p10'];
+    let treasuryRake = 1420;
+    let pointsLedger = [
+      { time: '38m ago', event: 'MATCH-802 Settlement (Radiant Win)', beneficiary: 'Aetheris, Miracle_Lite +3', amount: '+225 pts (+25 rake)' },
+      { time: '2h ago', event: 'MATCH-801 Settlement (Dire Win)', beneficiary: 'Valkyrie_SEA, KuroNeko +3', amount: '+450 pts (+50 rake)' },
+      { time: '5h ago', event: 'MATCH-800 Settlement (Radiant Win)', beneficiary: 'KuroNeko, Solitude +3', amount: '+225 pts (+25 rake)' }
+    ];
+
+    // ==================== NAVIGATION & TOASTS ====================
+    function showToast(message, type = 'emerald') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = type === 'red'
+        ? 'border-red-500/40 bg-[#131823] text-red-300'
+        : type === 'amber'
+        ? 'border-amber-500/40 bg-[#131823] text-amber-300'
+        : 'border-emerald-500/40 bg-[#131823] text-emerald-300';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border ${borderClass} shadow-2xl text-xs font-semibold flex items-center gap-2 transition-all duration-300`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'red' ? 'bg-red-400' : type === 'amber' ? 'bg-amber-400' : 'bg-emerald-400'}"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSection = document.getElementById(`view-${tabName}`);
+      if (activeSection) activeSection.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-emerald-500/15', 'text-emerald-400', 'border', 'border-emerald-500/30');
+          btn.classList.remove('text-slate-400', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-emerald-500/15', 'text-emerald-400', 'border', 'border-emerald-500/30');
+          btn.classList.add('text-slate-400', 'hover:text-white');
+        }
+      });
+
+      if (tabName === 'play') renderPlayView();
+      if (tabName === 'leaderboard') renderLeaderboard();
+      if (tabName === 'bracket') renderBracket();
+      if (tabName === 'stats') renderStats();
+      if (tabName === 'admin') renderAdmin();
+    }
+
+    // ==================== AUTH & PLAYER CARD MODAL ====================
+    function toggleAuth(loginState) {
+      currentUser.isLoggedIn = loginState;
+      const loginBtn = document.getElementById('discord-login-btn');
+      const profilePill = document.getElementById('user-profile-pill');
+
+      if (loginState) {
+        loginBtn.classList.add('hidden');
+        profilePill.classList.remove('hidden');
+        profilePill.classList.add('flex');
+        syncUserHeader();
+        showToast(`Signed in as ${currentUser.name} (${currentUser.tier})`, 'emerald');
+      } else {
+        loginBtn.classList.remove('hidden');
+        profilePill.classList.add('hidden');
+        profilePill.classList.remove('flex');
+        // Remove from queue if logged out
+        queuedPlayerIds = queuedPlayerIds.filter(id => id !== currentUser.id);
+        renderPlayView();
+        showToast('Signed out of XTY Dota 2 Inhouse League', 'amber');
+      }
+    }
+
+    function syncUserHeader() {
+      const p = players.find(pl => pl.id === currentUser.id) || currentUser;
+      document.getElementById('header-tier-badge').textContent = p.tier;
+      document.getElementById('header-tier-badge').className = `text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${TIER_STYLES[p.tier].badge}`;
+      document.getElementById('header-username').textContent = p.name;
+      document.getElementById('header-points').textContent = `${p.points} pts`;
+    }
+
+    let tempModalRoles = [];
+    function openPlayerCardModal() {
+      const modal = document.getElementById('player-card-modal');
+      document.getElementById('modal-alias-input').value = currentUser.name;
+      document.getElementById('modal-dotaid-input').value = currentUser.dotaId;
+      document.getElementById('modal-mmr-input').value = currentUser.mmr;
+      tempModalRoles = [...currentUser.roles];
+      updateModalTierPreview();
+      renderModalRoles();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePlayerCardModal() {
+      const modal = document.getElementById('player-card-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateModalTierPreview() {
+      const mmr = parseInt(document.getElementById('modal-mmr-input').value) || 3000;
+      const tier = calculateTierFromMMR(mmr);
+      const medal = getMedalInfo(mmr);
+      const preview = document.getElementById('modal-tier-preview');
+      preview.textContent = `${tier} • ${medal.name}`;
+      preview.className = `font-mono font-bold px-2.5 py-1 rounded border ${TIER_STYLES[tier].badge}`;
+    }
+
+    function toggleModalRole(role) {
+      if (tempModalRoles.includes(role)) {
+        tempModalRoles = tempModalRoles.filter(r => r !== role);
+      } else {
+        if (tempModalRoles.length >= 3) tempModalRoles.shift();
+        tempModalRoles.push(role);
+      }
+      renderModalRoles();
+    }
+
+    function renderModalRoles() {
+      document.querySelectorAll('.role-select-btn').forEach(btn => {
+        const r = btn.dataset.role;
+        if (tempModalRoles.includes(r)) {
+          btn.className = 'role-select-btn py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/20 text-emerald-300 text-center font-mono font-semibold transition-all cursor-pointer';
+        } else {
+          btn.className = 'role-select-btn py-2 rounded-xl border border-[#1e2638] bg-[#0b0e14] text-slate-400 text-center font-mono font-semibold transition-all cursor-pointer';
+        }
+      });
+    }
+
+    function savePlayerCard() {
+      const newName = document.getElementById('modal-alias-input').value.trim() || 'KuroNeko';
+      const newDotaId = document.getElementById('modal-dotaid-input').value.trim() || '148920312';
+      const newMmr = Math.max(100, Math.min(14000, parseInt(document.getElementById('modal-mmr-input').value) || 5000));
+      const newTier = calculateTierFromMMR(newMmr);
+
+      currentUser.name = newName;
+      currentUser.dotaId = newDotaId;
+      currentUser.mmr = newMmr;
+      currentUser.tier = newTier;
+      currentUser.roles = tempModalRoles.length ? tempModalRoles : ['Pos 1'];
+
+      const masterRecord = players.find(p => p.id === currentUser.id);
+      if (masterRecord) {
+        masterRecord.name = newName;
+        masterRecord.dotaId = newDotaId;
+        masterRecord.mmr = newMmr;
+        masterRecord.tier = newTier;
+        masterRecord.roles = currentUser.roles;
+      }
+
+      syncUserHeader();
+      renderPlayView();
+      closePlayerCardModal();
+      showToast(`Player Card updated: ${newName} (${newTier} • ${newMmr} MMR)`, 'emerald');
+    }
+
+    // ==================== PLAY & LOBBIES LOGIC ====================
+    function toggleUserQueue() {
+      if (!queueOpen) {
+        showToast('Queue is currently closed by an Admin.', 'red');
+        return;
+      }
+      if (!currentUser.isLoggedIn) {
+        toggleAuth(true);
+      }
+
+      if (queuedPlayerIds.includes(currentUser.id)) {
+        queuedPlayerIds = queuedPlayerIds.filter(id => id !== currentUser.id);
+        showToast('Left the Inhouse Queue.', 'amber');
+      } else {
+        queuedPlayerIds.push(currentUser.id);
+        showToast('Joined Inhouse Queue! Waiting for 10/10...', 'emerald');
+        checkQueueFullTrigger();
+      }
+      renderPlayView();
+    }
+
+    function fillQueueTest() {
+      if (!queueOpen) {
+        showToast('Queue is currently closed.', 'red');
+        return;
+      }
+      for (const p of players) {
+        if (queuedPlayerIds.length >= 10) break;
+        if (!queuedPlayerIds.includes(p.id)) {
+          queuedPlayerIds.push(p.id);
+        }
+      }
+      checkQueueFullTrigger();
+      renderPlayView();
+    }
+
+    function checkQueueFullTrigger() {
+      if (queuedPlayerIds.length >= 10) {
+        // Auto-create balanced lobby from the 10 players
+        const tenPlayers = queuedPlayerIds.slice(0, 10).map(id => players.find(p => p.id === id));
+        tenPlayers.sort((a, b) => b.mmr - a.mmr);
+        // Snake draft split: 0,3,4,7,8 vs 1,2,5,6,9
+        const rad = [tenPlayers[0], tenPlayers[3], tenPlayers[4], tenPlayers[7], tenPlayers[8]].map(p => p.id);
+        const dire = [tenPlayers[1], tenPlayers[2], tenPlayers[5], tenPlayers[6], tenPlayers[9]].map(p => p.id);
+        const lobbyNum = 805 + activeLobbies.length + liveMatches.length;
+
+        activeLobbies.unshift({
+          id: `LOBBY-${lobbyNum}`,
+          name: `XTY Prime #${lobbyNum}`,
+          server: 'SE Asia',
+          password: `XTY${lobbyNum}`,
+          showPassword: false,
+          stake: 50,
+          winReward: 45,
+          radiantCaptain: rad[0],
+          direCaptain: dire[0],
+          radiant: rad,
+          dire: dire
+        });
+
+        queuedPlayerIds = [];
+        showToast(`10/10 Queue Popped! Lobby #${lobbyNum} created & balanced.`, 'emerald');
+      }
+    }
+
+    function toggleLobbyPassword(lobbyId) {
+      const lobby = activeLobbies.find(l => l.id === lobbyId);
+      if (lobby) {
+        lobby.showPassword = !lobby.showPassword;
+        renderPlayView();
+      }
+    }
+
+    function copyLobbyPassword(pw) {
+      const tempInput = document.createElement('input');
+      tempInput.value = pw;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Lobby password "${pw}" copied to clipboard!`, 'emerald');
+    }
+
+    function startActiveLobby(lobbyId) {
+      const idx = activeLobbies.findIndex(l => l.id === lobbyId);
+      if (idx === -1) return;
+      const lobby = activeLobbies[idx];
+      activeLobbies.splice(idx, 1);
+
+      const sampleHeroesRad = ['Juggernaut', 'Storm Spirit', 'Mars', 'Rubick', 'Oracle'];
+      const sampleHeroesDire = ['Faceless Void', 'Ember Spirit', 'Primal Beast', 'Nyx Assassin', 'Disruptor'];
+
+      liveMatches.unshift({
+        id: lobby.id.replace('LOBBY', 'MATCH'),
+        name: lobby.name,
+        server: lobby.server,
+        stake: lobby.stake,
+        winReward: lobby.winReward,
+        elapsedSeconds: 45,
+        radiantKills: 1,
+        direKills: 0,
+        netWorthLead: 650,
+        radiant: lobby.radiant.map((pid, i) => {
+          const p = players.find(pl => pl.id === pid);
+          return { name: p.name, tier: p.tier, hero: sampleHeroesRad[i], kda: i === 0 ? '1/0/0' : '0/0/1' };
+        }),
+        dire: lobby.dire.map((pid, i) => {
+          const p = players.find(pl => pl.id === pid);
+          return { name: p.name, tier: p.tier, hero: sampleHeroesDire[i], kda: i === 4 ? '0/1/0' : '0/0/0' };
+        })
+      });
+
+      renderPlayView();
+      showToast(`${lobby.name} is now LIVE in Playing Now!`, 'emerald');
+    }
+
+    function settleLiveMatch(matchId, winnerSide) {
+      const idx = liveMatches.findIndex(m => m.id === matchId);
+      if (idx === -1) return;
+      const match = liveMatches[idx];
+      liveMatches.splice(idx, 1);
+
+      const mins = Math.floor(match.elapsedSeconds / 60);
+      const secs = String(match.elapsedSeconds % 60).padStart(2, '0');
+
+      // Update player stats & points
+      const winners = winnerSide === 'Radiant' ? match.radiant : match.dire;
+      const losers = winnerSide === 'Radiant' ? match.dire : match.radiant;
+
+      winners.forEach(w => {
+        const p = players.find(pl => pl.name === w.name);
+        if (p) {
+          p.wins += 1;
+          p.mmr += 25;
+          p.tier = calculateTierFromMMR(p.mmr);
+          p.points += match.winReward;
+        }
+      });
+
+      losers.forEach(l => {
+        const p = players.find(pl => pl.name === l.name);
+        if (p) {
+          p.losses += 1;
+          p.mmr = Math.max(1000, p.mmr - 25);
+          p.tier = calculateTierFromMMR(p.mmr);
+          p.points -= match.stake;
+        }
+      });
+
+      const rakeCollected = (match.stake - match.winReward) * 5;
+      treasuryRake += rakeCollected;
+
+      pointsLedger.unshift({
+        time: 'Just now',
+        event: `${match.id} Settlement (${winnerSide} Win)`,
+        beneficiary: `${winners[0].name}, ${winners[1].name} +3`,
+        amount: `+${match.winReward * 5} pts (+${rakeCollected} rake)`
+      });
+
+      // Add to Recent Match Results
+      recentMatches.unshift({
+        id: match.id,
+        winner: winnerSide,
+        duration: `${mins}:${secs}`,
+        timeAgo: 'Just now',
+        stake: match.stake,
+        radiantScore: match.radiantKills,
+        direScore: match.direKills,
+        expanded: true,
+        radiant: match.radiant.map((r, i) => ({
+          ...r,
+          gpm: 680 - i * 65,
+          xpm: 720 - i * 55,
+          mvp: winnerSide === 'Radiant' && i === 0
+        })),
+        dire: match.dire.map((d, i) => ({
+          ...d,
+          gpm: 660 - i * 65,
+          xpm: 700 - i * 55,
+          mvp: winnerSide === 'Dire' && i === 0
+        }))
+      });
+
+      syncUserHeader();
+      renderPlayView();
+      showToast(`${match.id} settled! ${winnerSide} awarded +${match.winReward} pts each.`, 'emerald');
+    }
+
+    function toggleRecentMatchExpand(matchId) {
+      const m = recentMatches.find(rm => rm.id === matchId);
+      if (m) {
+        m.expanded = !m.expanded;
+        renderRecentMatches();
+      }
+    }
+
+    function renderPlayView() {
+      // Queue Status & Progress
+      const qCount = queuedPlayerIds.length;
+      document.getElementById('queue-count-text').textContent = `${qCount} / 10 Players`;
+      document.getElementById('nav-queue-badge').textContent = `${qCount}/10`;
+      document.getElementById('queue-progress-bar').style.width = `${(qCount / 10) * 100}%`;
+      document.getElementById('stat-active-lobbies').textContent = activeLobbies.length;
+      document.getElementById('stat-playing-now').textContent = liveMatches.length;
+
+      const statusPill = document.getElementById('queue-status-pill');
+      if (queueOpen) {
+        statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> QUEUE OPEN // SEA SERVER`;
+      } else {
+        statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-red-500/15 text-red-400 border border-red-500/30';
+        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-400"></span> QUEUE CLOSED`;
+      }
+
+      const joinBtn = document.getElementById('join-queue-btn');
+      if (queuedPlayerIds.includes(currentUser.id)) {
+        joinBtn.textContent = 'Leave Queue (In Pool)';
+        joinBtn.className = 'flex-1 py-2.5 px-4 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-bold text-xs sm:text-sm transition-all cursor-pointer';
+      } else {
+        joinBtn.textContent = 'Join Lobby Queue';
+        joinBtn.className = 'flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20 cursor-pointer';
+      }
+
+      // Queued Players Pills
+      const pillsContainer = document.getElementById('queued-players-pills');
+      if (qCount === 0) {
+        pillsContainer.innerHTML = `<span class="text-xs text-slate-500 italic">Queue is empty. Click "Join Lobby Queue" to start the next lobby.</span>`;
+      } else {
+        pillsContainer.innerHTML = queuedPlayerIds.map(id => {
+          const p = players.find(pl => pl.id === id);
+          if (!p) return '';
+          return `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0b0e14] border border-[#1e2638] text-xs">
+              <span class="font-mono text-[10px] font-bold px-1 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+              <span class="font-medium text-slate-200">${p.name}</span>
+              <span class="font-mono text-[10px] text-slate-500">${p.roles[0]}</span>
+            </span>
+          `;
+        }).join('');
+      }
+
+      renderLiveMatches();
+      renderActiveLobbies();
+      renderRecentMatches();
+    }
+
+    function renderLiveMatches() {
+      const container = document.getElementById('live-matches-container');
+      if (liveMatches.length === 0) {
+        container.innerHTML = `<div class="bg-[#131823] border border-[#1e2638] rounded-2xl p-6 text-center text-xs text-slate-400">No matches currently live. Launch an active lobby or use the Admin Matchmaker!</div>`;
+        return;
+      }
+
+      container.innerHTML = liveMatches.map(m => {
+        const mins = Math.floor(m.elapsedSeconds / 60);
+        const secs = String(m.elapsedSeconds % 60).padStart(2, '0');
+        const leadAbs = Math.abs(m.netWorthLead);
+        const isRadLead = m.netWorthLead >= 0;
+        const barPct = Math.max(20, Math.min(80, 50 + (m.netWorthLead / 300)));
+
+        return `
+          <div class="bg-[#131823] border border-[#1e2638] rounded-2xl p-5 space-y-4 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#1e2638] pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 border border-red-500/30 text-[10px] font-mono font-bold uppercase">LIVE</span>
+                <span class="font-bold text-white text-sm">${m.name}</span>
+                <span class="text-xs font-mono text-slate-400">• ${m.server}</span>
+              </div>
+
+              <!-- Live Score & Clock -->
+              <div class="flex items-center gap-4 bg-[#0b0e14] px-4 py-1.5 rounded-xl border border-[#1e2638]">
+                <span class="font-mono font-bold text-base text-emerald-400">${m.radiantKills}</span>
+                <div class="text-center">
+                  <div class="font-mono text-xs font-bold text-white">${mins}:${secs}</div>
+                  <div class="text-[9px] font-mono text-slate-500 uppercase">Game Time</div>
+                </div>
+                <span class="font-mono font-bold text-base text-red-400">${m.direKills}</span>
+              </div>
+
+              <!-- Simulation Controls (for user testing) -->
+              <div class="flex items-center gap-2">
+                <button onclick="settleLiveMatch('${m.id}', 'Radiant')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold transition-all cursor-pointer">
+                  ✓ Radiant Won
+                </button>
+                <button onclick="settleLiveMatch('${m.id}', 'Dire')" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 text-xs font-semibold transition-all cursor-pointer">
+                  ✓ Dire Won
+                </button>
+              </div>
+            </div>
+
+            <!-- Net Worth Lead Bar -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-mono">
+                <span class="${isRadLead ? 'text-emerald-400 font-bold' : 'text-slate-500'}">${isRadLead ? `+${(leadAbs/1000).toFixed(1)}k Gold Lead` : 'Radiant'}</span>
+                <span class="text-slate-400">Net Worth Advantage</span>
+                <span class="${!isRadLead ? 'text-red-400 font-bold' : 'text-slate-500'}">${!isRadLead ? `+${(leadAbs/1000).toFixed(1)}k Gold Lead` : 'Dire'}</span>
+              </div>
+              <div class="w-full h-2 bg-red-500/40 rounded-full overflow-hidden flex">
+                <div class="h-full bg-emerald-500 transition-all duration-500" style="width: ${barPct}%"></div>
+              </div>
+            </div>
+
+            <!-- 5v5 Live Rosters -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-[#0b0e14] rounded-xl p-3 border border-emerald-500/20 space-y-1.5">
+                <div class="text-[10px] font-mono uppercase text-emerald-400 font-bold pb-1 border-b border-[#1e2638]">Radiant Roster</div>
+                ${m.radiant.map(p => `
+                  <div class="flex items-center justify-between text-xs py-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-[10px] font-bold px-1 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+                      <span class="font-semibold text-slate-200">${p.name}</span>
+                      <span class="text-slate-500 text-[11px]">(${p.hero})</span>
+                    </div>
+                    <span class="font-mono text-slate-300">${p.kda}</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="bg-[#0b0e14] rounded-xl p-3 border border-red-500/20 space-y-1.5">
+                <div class="text-[10px] font-mono uppercase text-red-400 font-bold pb-1 border-b border-[#1e2638]">Dire Roster</div>
+                ${m.dire.map(p => `
+                  <div class="flex items-center justify-between text-xs py-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-[10px] font-bold px-1 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+                      <span class="font-semibold text-slate-200">${p.name}</span>
+                      <span class="text-slate-500 text-[11px]">(${p.hero})</span>
+                    </div>
+                    <span class="font-mono text-slate-300">${p.kda}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderActiveLobbies() {
+      const container = document.getElementById('active-lobbies-container');
+      if (activeLobbies.length === 0) {
+        container.innerHTML = `<div class="bg-[#131823] border border-[#1e2638] rounded-2xl p-5 text-center text-xs text-slate-400">No lobbies waiting in ready check.</div>`;
+        return;
+      }
+
+      container.innerHTML = activeLobbies.map(l => {
+        const radPlayers = l.radiant.map(id => players.find(p => p.id === id));
+        const direPlayers = l.dire.map(id => players.find(p => p.id === id));
+        const radAvg = Math.round(radPlayers.reduce((s, p) => s + p.mmr, 0) / 5);
+        const direAvg = Math.round(direPlayers.reduce((s, p) => s + p.mmr, 0) / 5);
+
+        return `
+          <div class="bg-[#131823] border border-[#1e2638] rounded-2xl p-5 space-y-4 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#1e2638] pb-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-bold text-white text-sm">${l.name}</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[#0b0e14] border border-[#1e2638] text-slate-300">🌏 ${l.server}</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-400 font-semibold">
+                  ${l.stake} pts stake / +${l.winReward} pts win
+                </span>
+              </div>
+
+              <!-- Password & Launch Controls -->
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-1.5 bg-[#0b0e14] border border-[#1e2638] rounded-xl px-3 py-1.5 text-xs font-mono">
+                  <span class="text-slate-400">PW:</span>
+                  <span class="text-white font-bold">${l.showPassword ? l.password : '•••••••'}</span>
+                  <button onclick="toggleLobbyPassword('${l.id}')" class="text-slate-400 hover:text-white ml-1 cursor-pointer" title="Toggle Password">👁</button>
+                  <button onclick="copyLobbyPassword('${l.password}')" class="text-emerald-400 hover:text-emerald-300 ml-1 cursor-pointer" title="Copy Password">📋</button>
+                </div>
+                <button onclick="startActiveLobby('${l.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all cursor-pointer">
+                  ▶ Start Match
+                </button>
+              </div>
+            </div>
+
+            <!-- 5v5 Rosters -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Radiant -->
+              <div class="bg-[#0b0e14] rounded-xl p-3.5 border border-emerald-500/25 space-y-2">
+                <div class="flex items-center justify-between border-b border-[#1e2638] pb-1.5">
+                  <span class="text-xs font-bold text-emerald-400 uppercase">Radiant</span>
+                  <span class="text-[11px] font-mono text-slate-400">Avg MMR: <strong class="text-white">${radAvg}</strong></span>
+                </div>
+                ${radPlayers.map(p => `
+                  <div class="flex items-center justify-between text-xs py-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+                      <span class="font-semibold text-white">${p.name}</span>
+                      ${p.id === l.radiantCaptain ? '<span title="Team Captain" class="text-amber-400 text-xs">👑</span>' : ''}
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-[11px]">
+                      <span class="text-slate-500">${p.roles[0]}</span>
+                      <span class="text-slate-300">${p.mmr}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Dire -->
+              <div class="bg-[#0b0e14] rounded-xl p-3.5 border border-red-500/25 space-y-2">
+                <div class="flex items-center justify-between border-b border-[#1e2638] pb-1.5">
+                  <span class="text-xs font-bold text-red-400 uppercase">Dire</span>
+                  <span class="text-[11px] font-mono text-slate-400">Avg MMR: <strong class="text-white">${direAvg}</strong></span>
+                </div>
+                ${direPlayers.map(p => `
+                  <div class="flex items-center justify-between text-xs py-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+                      <span class="font-semibold text-white">${p.name}</span>
+                      ${p.id === l.direCaptain ? '<span title="Team Captain" class="text-amber-400 text-xs">👑</span>' : ''}
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-[11px]">
+                      <span class="text-slate-500">${p.roles[0]}</span>
+                      <span class="text-slate-300">${p.mmr}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRecentMatches() {
+      const container = document.getElementById('recent-matches-container');
+      container.innerHTML = recentMatches.map(m => {
+        const isRadWin = m.winner === 'Radiant';
+        return `
+          <div class="bg-[#131823] border border-[#1e2638] rounded-2xl overflow-hidden transition-all">
+            <!-- Summary Header Row -->
+            <div onclick="toggleRecentMatchExpand('${m.id}')" class="p-4 flex flex-wrap items-center justify-between gap-4 hover:bg-[#19202e] transition-colors cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${isRadWin ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/15 text-red-400 border border-red-500/30'}">
+                  ${m.winner} Victory
+                </span>
+                <div>
+                  <div class="text-xs font-bold text-white">${m.id} <span class="font-normal text-slate-400">• ${m.timeAgo}</span></div>
+                  <div class="text-[11px] font-mono text-slate-400">Duration: ${m.duration} • Stake: ${m.stake} pts</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div class="font-mono text-sm font-bold">
+                  <span class="text-emerald-400">${m.radiantScore}</span>
+                  <span class="text-slate-500 mx-1.5">:</span>
+                  <span class="text-red-400">${m.direScore}</span>
+                </div>
+                <span class="text-xs text-slate-400">${m.expanded ? '▲ Hide' : '▼ Scoreboard'}</span>
+              </div>
+            </div>
+
+            <!-- Expandable Scoreboard -->
+            ${m.expanded ? `
+              <div class="p-4 pt-0 border-t border-[#1e2638] bg-[#0b0e14]/50 grid grid-cols-1 lg:grid-cols-2 gap-4 mt-2">
+                <!-- Radiant Table -->
+                <div class="overflow-x-auto">
+                  <div class="text-[11px] font-mono font-bold text-emerald-400 uppercase py-2">Radiant Scoreboard</div>
+                  <table class="w-full text-left text-xs">
+                    <thead>
+                      <tr class="text-[10px] font-mono text-slate-500 border-b border-[#1e2638]">
+                        <th class="pb-1.5">Player / Hero</th>
+                        <th class="pb-1.5">K/D/A</th>
+                        <th class="pb-1.5 text-right">GPM/XPM</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#1e2638]/60">
+                      ${m.radiant.map(p => `
+                        <tr>
+                          <td class="py-1.5">
+                            <div class="flex items-center gap-1.5">
+                              <span class="font-mono text-[9px] px-1 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+                              <span class="font-semibold text-white">${p.name}</span>
+                              ${p.mvp ? '<span title="Match MVP" class="text-amber-400">🏆</span>' : ''}
+                            </div>
+                            <div class="text-[11px] text-slate-400">${p.hero}</div>
+                          </td>
+                          <td class="py-1.5 font-mono text-slate-200">${p.kda}</td>
+                          <td class="py-1.5 font-mono text-right text-slate-400">${p.gpm} / ${p.xpm}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Dire Table -->
+                <div class="overflow-x-auto">
+                  <div class="text-[11px] font-mono font-bold text-red-400 uppercase py-2">Dire Scoreboard</div>
+                  <table class="w-full text-left text-xs">
+                    <thead>
+                      <tr class="text-[10px] font-mono text-slate-500 border-b border-[#1e2638]">
+                        <th class="pb-1.5">Player / Hero</th>
+                        <th class="pb-1.5">K/D/A</th>
+                        <th class="pb-1.5 text-right">GPM/XPM</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#1e2638]/60">
+                      ${m.dire.map(p => `
+                        <tr>
+                          <td class="py-1.5">
+                            <div class="flex items-center gap-1.5">
+                              <span class="font-mono text-[9px] px-1 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+                              <span class="font-semibold text-white">${p.name}</span>
+                              ${p.mvp ? '<span title="Match MVP" class="text-amber-400">🏆</span>' : ''}
+                            </div>
+                            <div class="text-[11px] text-slate-400">${p.hero}</div>
+                          </td>
+                          <td class="py-1.5 font-mono text-slate-200">${p.kda}</td>
+                          <td class="py-1.5 font-mono text-right text-slate-400">${p.gpm} / ${p.xpm}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== LEADERBOARD LOGIC ====================
+    function setLeaderboardSort(key) {
+      lbSortBy = key;
+      document.querySelectorAll('.lb-sort-btn').forEach(btn => {
+        if (btn.id === `sort-btn-${key}`) {
+          btn.classList.add('bg-emerald-500/20', 'text-emerald-400', 'border', 'border-emerald-500/30');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('bg-emerald-500/20', 'text-emerald-400', 'border', 'border-emerald-500/30');
+          btn.classList.add('text-slate-400');
+        }
+      });
+      renderLeaderboard();
+    }
+
+    function toggleRanksExplainer() {
+      const body = document.getElementById('ranks-explainer-body');
+      const chev = document.getElementById('ranks-chevron');
+      body.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180');
+    }
+
+    function renderLeaderboard() {
+      const sorted = [...players].sort((a, b) => {
+        if (lbSortBy === 'rating') return b.mmr - a.mmr;
+        if (lbSortBy === 'points') return b.points - a.points;
+        if (lbSortBy === 'wins') return b.wins - a.wins;
+        if (lbSortBy === 'winrate') {
+          const wrA = a.wins / Math.max(1, a.wins + a.losses);
+          const wrB = b.wins / Math.max(1, b.wins + b.losses);
+          return wrB - wrA;
+        }
+        return 0;
+      });
+
+      const tbody = document.getElementById('leaderboard-tbody');
+      tbody.innerHTML = sorted.map((p, idx) => {
+        const rank = idx + 1;
+        const medal = getMedalInfo(p.mmr);
+        const total = p.wins + p.losses;
+        const wr = total > 0 ? Math.round((p.wins / total) * 100) : 0;
+        const rankBadge = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+
+        return `
+          <tr class="hover:bg-[#19202e] transition-colors ${p.id === currentUser.id ? 'bg-emerald-500/5' : ''}">
+            <td class="py-3.5 px-4 font-mono font-bold text-slate-300">${rankBadge}</td>
+            <td class="py-3.5 px-4">
+              <div class="font-bold text-white flex items-center gap-2">
+                <span>${p.name}</span>
+                ${p.id === currentUser.id ? '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">YOU</span>' : ''}
+              </div>
+              <div class="text-[11px] font-mono text-slate-500">${p.roles.join(' / ')}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2">
+                <span class="text-base ${medal.color}">${medal.icon}</span>
+                <div>
+                  <div class="font-mono font-bold text-white">${p.mmr}</div>
+                  <div class="text-[11px] ${medal.color}">${medal.name}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+            </td>
+            <td class="py-3.5 px-4 font-mono text-xs">
+              <span class="text-emerald-400 font-semibold">${p.wins}W</span> - <span class="text-red-400">${p.losses}L</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2">
+                <div class="w-16 h-1.5 bg-[#0b0e14] rounded-full overflow-hidden">
+                  <div class="h-full ${wr >= 50 ? 'bg-emerald-500' : 'bg-amber-500'}" style="width: ${wr}%"></div>
+                </div>
+                <span class="font-mono text-xs text-slate-300">${wr}%</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-right font-mono font-bold ${p.points >= 0 ? 'text-emerald-400' : 'text-red-400'}">
+              ${p.points >= 0 ? `+${p.points}` : p.points} pts
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== TOURNAMENT BRACKET LOGIC ====================
+    function selectBracketSeries(seriesId) {
+      bracketData.selectedSeriesId = seriesId;
+      renderBracket();
+    }
+
+    function renderSeriesCard(series) {
+      const isSelected = bracketData.selectedSeriesId === series.id;
+      return `
+        <div onclick="selectBracketSeries('${series.id}')" class="bg-[#131823] border ${isSelected ? 'border-amber-400 shadow-lg shadow-amber-500/10' : 'border-[#1e2638] hover:border-slate-600'} rounded-xl p-3.5 space-y-2 cursor-pointer transition-all">
+          <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <span>${series.round}</span>
+            <span class="text-amber-400">${isSelected ? '● Viewing' : 'Click details'}</span>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#0b0e14] ${series.winner === 1 ? 'border border-emerald-500/40' : ''}">
+              <div>
+                <div class="text-xs font-bold ${series.winner === 1 ? 'text-emerald-400' : 'text-white'}">${series.team1.name}</div>
+                <div class="text-[10px] font-mono text-slate-500">Avg ${series.team1.avgMmr} MMR</div>
+              </div>
+              <span class="font-mono font-bold text-sm ${series.winner === 1 ? 'text-emerald-400' : 'text-slate-300'}">${series.team1.score}</span>
+            </div>
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#0b0e14] ${series.winner === 2 ? 'border border-emerald-500/40' : ''}">
+              <div>
+                <div class="text-xs font-bold ${series.winner === 2 ? 'text-emerald-400' : 'text-white'}">${series.team2.name}</div>
+                <div class="text-[10px] font-mono text-slate-500">Avg ${series.team2.avgMmr} MMR</div>
+              </div>
+              <span class="font-mono font-bold text-sm ${series.winner === 2 ? 'text-emerald-400' : 'text-slate-300'}">${series.team2.score}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBracket() {
+      document.getElementById('bracket-qf-container').innerHTML = bracketData.qf.map(renderSeriesCard).join('');
+      document.getElementById('bracket-sf-container').innerHTML = bracketData.sf.map(renderSeriesCard).join('');
+      document.getElementById('bracket-gf-container').innerHTML = bracketData.gf.map(renderSeriesCard).join('');
+
+      const allSeries = [...bracketData.qf, ...bracketData.sf, ...bracketData.gf];
+      const active = allSeries.find(s => s.id === bracketData.selectedSeriesId) || bracketData.gf[0];
+
+      document.getElementById('bracket-series-detail').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1e2638] pb-4 mb-4">
+          <div>
+            <span class="text-[10px] font-mono uppercase text-amber-400 font-bold">${active.round}</span>
+            <h3 class="text-lg font-bold text-white">${active.team1.name} (${active.team1.score}) vs ${active.team2.name} (${active.team2.score})</h3>
+          </div>
+          <div class="text-xs font-mono bg-[#0b0e14] px-3 py-2 rounded-xl border border-[#1e2638] text-amber-300">
+            🏆 Series Standout: <strong>${active.mvp}</strong>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-[#0b0e14] p-4 rounded-xl border border-[#1e2638]">
+            <div class="font-bold text-emerald-400 mb-2">${active.team1.name} Roster (Avg ${active.team1.avgMmr} MMR)</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${active.team1.roster.map(r => `<span class="px-2.5 py-1 rounded-lg bg-[#131823] border border-[#1e2638] text-slate-200 font-medium">${r}</span>`).join('')}
+            </div>
+          </div>
+          <div class="bg-[#0b0e14] p-4 rounded-xl border border-[#1e2638]">
+            <div class="font-bold text-red-400 mb-2">${active.team2.name} Roster (Avg ${active.team2.avgMmr} MMR)</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${active.team2.roster.map(r => `<span class="px-2.5 py-1 rounded-lg bg-[#131823] border border-[#1e2638] text-slate-200 font-medium">${r}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== LEAGUE STATS LOGIC ====================
+    function setStatsTimeframe(tf) {
+      statsTimeframe = tf;
+      document.querySelectorAll('.tf-btn').forEach(btn => {
+        if (btn.id === `tf-btn-${tf}`) {
+          btn.classList.add('bg-emerald-500/20', 'text-emerald-400', 'border', 'border-emerald-500/30');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('bg-emerald-500/20', 'text-emerald-400', 'border', 'border-emerald-500/30');
+          btn.classList.add('text-slate-400');
+        }
+      });
+      renderStats();
+    }
+
+    function sortHeroStats(key) {
+      if (heroSortKey === key) {
+        heroSortAsc = !heroSortAsc;
+      } else {
+        heroSortKey = key;
+        heroSortAsc = false;
+      }
+      renderStats();
+    }
+
+    function renderStats() {
+      const mult = statsTimeframe === 'all' ? 1 : statsTimeframe === '30d' ? 0.62 : 0.24;
+      const totalGames = Math.round(184 * mult);
+      const totalWagered = Math.round(18400 * mult);
+      const avgDuration = statsTimeframe === '7d' ? '37:45' : '39:18';
+
+      document.getElementById('stats-overview-cards').innerHTML = `
+        <div class="bg-[#131823] border border-[#1e2638] rounded-2xl p-4">
+          <div class="text-[11px] font-mono uppercase text-slate-400">Total Games Played</div>
+          <div class="text-2xl font-mono font-bold text-white mt-1">${totalGames}</div>
+          <div class="text-[11px] text-emerald-400 mt-1">+14% vs prior period</div>
+        </div>
+        <div class="bg-[#131823] border border-[#1e2638] rounded-2xl p-4">
+          <div class="text-[11px] font-mono uppercase text-slate-400">Total Points Wagered</div>
+          <div class="text-2xl font-mono font-bold text-amber-400 mt-1">${totalWagered.toLocaleString()} pts</div>
+          <div class="text-[11px] text-slate-400 mt-1">Across all lobby tiers</div>
+        </div>
+        <div class="bg-[#131823] border border-[#1e2638] rounded-2xl p-4">
+          <div class="text-[11px] font-mono uppercase text-slate-400">Avg Match Duration</div>
+          <div class="text-2xl font-mono font-bold text-white mt-1">${avgDuration}</div>
+          <div class="text-[11px] text-slate-400 mt-1">Radiant 51.6% WR</div>
+        </div>
+        <div class="bg-[#131823] border border-[#1e2638] rounded-2xl p-4">
+          <div class="text-[11px] font-mono uppercase text-slate-400">Most Contested Hero</div>
+          <div class="text-2xl font-bold text-emerald-400 mt-1">Ember Spirit</div>
+          <div class="text-[11px] font-mono text-slate-400 mt-1">61.9% Win Rate</div>
+        </div>
+      `;
+
+      const sortedHeroes = [...heroStats].sort((a, b) => {
+        const valA = heroSortKey === 'winrate' ? a.wins / a.picks : a[heroSortKey];
+        const valB = heroSortKey === 'winrate' ? b.wins / b.picks : b[heroSortKey];
+        return heroSortAsc ? valA - valB : valB - valA;
+      });
+
+      document.getElementById('hero-meta-tbody').innerHTML = sortedHeroes.map(h => {
+        const scaledPicks = Math.max(2, Math.round(h.picks * mult));
+        const wr = Math.round((h.wins / h.picks) * 100);
+        return `
+          <tr class="hover:bg-[#19202e]">
+            <td class="py-3 px-4">
+              <div class="font-bold text-white">${h.hero}</div>
+              <div class="text-[10px] font-mono text-slate-500">${h.role}</div>
+            </td>
+            <td class="py-3 px-3 font-mono text-slate-300">${scaledPicks}</td>
+            <td class="py-3 px-3 font-mono font-semibold ${wr >= 52 ? 'text-emerald-400' : 'text-amber-400'}">${wr}%</td>
+            <td class="py-3 px-3 font-mono text-slate-300">${h.kda}</td>
+            <td class="py-3 px-4 text-right font-mono text-amber-300">${h.gpm}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const topPerformers = [...players].sort((a, b) => parseFloat(b.avgKda) - parseFloat(a.avgKda)).slice(0, 7);
+      document.getElementById('player-stats-tbody').innerHTML = topPerformers.map(p => `
+        <tr class="hover:bg-[#19202e]">
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono text-[9px] px-1 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+              <span class="font-semibold text-white">${p.name}</span>
+            </div>
+          </td>
+          <td class="py-3 px-3 font-mono text-emerald-400 font-semibold">${p.avgKda}</td>
+          <td class="py-3 px-3 font-mono text-slate-300">${p.avgGpm}</td>
+          <td class="py-3 px-4 text-right font-mono text-amber-400 font-bold">${p.mvps} 🏆</td>
+        </tr>
+      `).join('');
+    }
+
+    // ==================== ADMIN / MATCHMAKER LOGIC ====================
+    function toggleQueueOpenStatus() {
+      queueOpen = !queueOpen;
+      const btn = document.getElementById('admin-queue-toggle-btn');
+      if (queueOpen) {
+        btn.textContent = 'Queue Status: OPEN (Click to Close)';
+        btn.className = 'px-4 py-2 rounded-xl bg-[#131823] border border-[#1e2638] hover:border-emerald-500/40 text-xs font-mono font-semibold text-emerald-400 transition-all cursor-pointer self-start';
+        showToast('Inhouse Queue is now OPEN.', 'emerald');
+      } else {
+        btn.textContent = 'Queue Status: CLOSED (Click to Open)';
+        btn.className = 'px-4 py-2 rounded-xl bg-[#131823] border border-red-500/40 text-xs font-mono font-semibold text-red-400 transition-all cursor-pointer self-start';
+        showToast('Inhouse Queue has been CLOSED.', 'amber');
+      }
+      renderPlayView();
+    }
+
+    function toggleAdminPoolPlayer(id) {
+      if (adminSelectedIds.includes(id)) {
+        adminSelectedIds = adminSelectedIds.filter(pid => pid !== id);
+      } else {
+        if (adminSelectedIds.length >= 10) {
+          showToast('Maximum 10 players can be selected for a 5v5 lobby.', 'amber');
+          return;
+        }
+        adminSelectedIds.push(id);
+      }
+      if (adminSelectedIds.length === 10) {
+        balanceTeams('mmr');
+      }
+      renderAdmin();
+    }
+
+    function selectTop10Pool() {
+      adminSelectedIds = [...players].sort((a, b) => b.mmr - a.mmr).slice(0, 10).map(p => p.id);
+      balanceTeams('mmr');
+      renderAdmin();
+    }
+
+    function balanceTeams(mode) {
+      if (adminSelectedIds.length < 10) {
+        showToast('Please select 10 players from the pool first.', 'amber');
+        return;
+      }
+      const selected = adminSelectedIds.map(id => players.find(p => p.id === id));
+
+      if (mode === 'mmr') {
+        // Optimal partition heuristic for balanced average MMR
+        selected.sort((a, b) => b.mmr - a.mmr);
+        adminRadiantIds = [selected[0], selected[3], selected[4], selected[7], selected[8]].map(p => p.id);
+        adminDireIds = [selected[1], selected[2], selected[5], selected[6], selected[9]].map(p => p.id);
+        showToast('Teams auto-balanced for minimal MMR variance.', 'emerald');
+      } else if (mode === 'draft') {
+        // Immortal Snake Draft: Captain 1 picks 1st, Captain 2 picks 2nd & 3rd, etc.
+        selected.sort((a, b) => b.mmr - a.mmr);
+        adminRadiantIds = [selected[0], selected[2], selected[5], selected[6], selected[9]].map(p => p.id);
+        adminDireIds = [selected[1], selected[3], selected[4], selected[7], selected[8]].map(p => p.id);
+        showToast('Immortal Snake Draft order applied!', 'amber');
+      } else if (mode === 'shuffle') {
+        const shuffled = [...selected].sort(() => Math.random() - 0.5);
+        adminRadiantIds = shuffled.slice(0, 5).map(p => p.id);
+        adminDireIds = shuffled.slice(5, 10).map(p => p.id);
+        showToast('Teams randomly shuffled.', 'emerald');
+      }
+      renderAdmin();
+    }
+
+    function launchBalancedMatch() {
+      if (adminSelectedIds.length < 10) {
+        showToast('Need 10 selected players to launch a match.', 'red');
+        return;
+      }
+      const stake = parseInt(document.getElementById('admin-stake-select').value);
+      const winReward = Math.round(stake * 0.9);
+      const server = document.getElementById('admin-server-select').value;
+      const matchNum = 805 + activeLobbies.length + liveMatches.length;
+
+      const sampleHeroesRad = ['Terrorblade', 'Ember Spirit', 'Mars', 'Nyx Assassin', 'Oracle'];
+      const sampleHeroesDire = ['Morphling', 'Storm Spirit', 'Primal Beast', 'Rubick', 'Disruptor'];
+
+      liveMatches.unshift({
+        id: `MATCH-${matchNum}`,
+        name: `XTY Prime #${matchNum}`,
+        server: server,
+        stake: stake,
+        winReward: winReward,
+        elapsedSeconds: 15,
+        radiantKills: 0,
+        direKills: 0,
+        netWorthLead: 0,
+        radiant: adminRadiantIds.map((pid, i) => {
+          const p = players.find(pl => pl.id === pid);
+          return { name: p.name, tier: p.tier, hero: sampleHeroesRad[i], kda: '0/0/0' };
+        }),
+        dire: adminDireIds.map((pid, i) => {
+          const p = players.find(pl => pl.id === pid);
+          return { name: p.name, tier: p.tier, hero: sampleHeroesDire[i], kda: '0/0/0' };
+        })
+      });
+
+      switchTab('play');
+      renderPlayView();
+      showToast(`MATCH-${matchNum} launched live! Check Playing Now.`, 'emerald');
+    }
+
+    function renderAdmin() {
+      document.getElementById('selected-pool-count').textContent = adminSelectedIds.length;
+      document.getElementById('treasury-rake-total').textContent = `${treasuryRake.toLocaleString()} pts`;
+
+      const poolContainer = document.getElementById('admin-player-pool');
+      poolContainer.innerHTML = players.map(p => {
+        const isSel = adminSelectedIds.includes(p.id);
+        return `
+          <div onclick="toggleAdminPoolPlayer('${p.id}')" class="flex items-center justify-between px-3 py-2 rounded-xl border ${isSel ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-[#0b0e14] border-[#1e2638] opacity-65 hover:opacity-100'} cursor-pointer transition-all text-xs">
+            <div class="flex items-center gap-2">
+              <input type="checkbox" ${isSel ? 'checked' : ''} class="accent-emerald-500 pointer-events-none" />
+              <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+              <span class="font-semibold text-white">${p.name}</span>
+            </div>
+            <span class="font-mono text-slate-400">${p.mmr} MMR</span>
+          </div>
+        `;
+      }).join('');
+
+      const radPlayers = adminRadiantIds.map(id => players.find(p => p.id === id)).filter(Boolean);
+      const direPlayers = adminDireIds.map(id => players.find(p => p.id === id)).filter(Boolean);
+      const radAvg = radPlayers.length ? Math.round(radPlayers.reduce((s, p) => s + p.mmr, 0) / radPlayers.length) : 0;
+      const direAvg = direPlayers.length ? Math.round(direPlayers.reduce((s, p) => s + p.mmr, 0) / direPlayers.length) : 0;
+
+      document.getElementById('admin-rad-avg').textContent = `Avg: ${radAvg}`;
+      document.getElementById('admin-dire-avg').textContent = `Avg: ${direAvg}`;
+
+      document.getElementById('admin-radiant-list').innerHTML = radPlayers.map((p, idx) => `
+        <div class="flex items-center justify-between text-xs py-1 px-2 rounded bg-[#131823]">
+          <div class="flex items-center gap-1.5">
+            <span class="font-mono text-[10px] px-1 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+            <span class="text-white font-medium">${p.name}</span>
+            ${idx === 0 ? '<span class="text-amber-400 text-[10px]">👑</span>' : ''}
+          </div>
+          <span class="font-mono text-[11px] text-slate-400">${p.mmr}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-dire-list').innerHTML = direPlayers.map((p, idx) => `
+        <div class="flex items-center justify-between text-xs py-1 px-2 rounded bg-[#131823]">
+          <div class="flex items-center gap-1.5">
+            <span class="font-mono text-[10px] px-1 rounded border ${TIER_STYLES[p.tier].badge}">${p.tier}</span>
+            <span class="text-white font-medium">${p.name}</span>
+            ${idx === 0 ? '<span class="text-amber-400 text-[10px]">👑</span>' : ''}
+          </div>
+          <span class="font-mono text-[11px] text-slate-400">${p.mmr}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('points-ledger-tbody').innerHTML = pointsLedger.map(row => `
+        <tr class="hover:bg-[#19202e]">
+          <td class="py-2.5 px-4 font-mono text-slate-400">${row.time}</td>
+          <td class="py-2.5 px-4 font-semibold text-white">${row.event}</td>
+          <td class="py-2.5 px-4 text-slate-300">${row.beneficiary}</td>
+          <td class="py-2.5 px-4 text-right font-mono font-bold text-emerald-400">${row.amount}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ==================== LIVE GAME CLOCK SIMULATION ====================
+    setInterval(() => {
+      if (liveMatches.length > 0) {
+        liveMatches.forEach(m => {
+          m.elapsedSeconds += 1;
+          // Subtle periodic net worth & kill fluctuation
+          if (m.elapsedSeconds % 12 === 0) {
+            const delta = Math.floor(Math.random() * 500) - 220;
+            m.netWorthLead += delta;
+          }
+          if (m.elapsedSeconds % 25 === 0) {
+            if (Math.random() > 0.48) m.radiantKills += 1;
+            else m.direKills += 1;
+          }
+        });
+        if (!document.getElementById('view-play').classList.contains('hidden')) {
+          renderLiveMatches();
+        }
+      }
+    }, 1000);
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('play');
+      setLeaderboardSort('rating');
+      setStatsTimeframe('all');
+      renderPlayView();
+    });
+  </script>
+</body>
+</html>
